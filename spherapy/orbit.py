@@ -15,6 +15,7 @@ from typing import Any, TypedDict, cast
 from astropy import units as astropy_units
 from astropy.coordinates import GCRS, ICRS, get_body_barycentric
 from astropy.time import Time as astropyTime
+
 import numpy as np
 
 # Cyice 8.3.0 accesses np.typing at import time; NumPy 1.x needs it loaded explicitly.
@@ -645,8 +646,7 @@ class Orbit:
 		Args:
 			timespan: Timespan over which orbit is to be simulated
 			body: [Optional] string indicating around what body the satellite orbits,
-					Default is 'Earth'
-					Options are ['Earth','Sun','Mars','Moon']
+					Currently only 'Earth' (the default) is supported.
 			a: [Optional] semi-major axis of the orbit in km
 					Default is 6978 ~ 600km	above the earth.
 			ecc: [Optional] eccentricity, dimensionless number 0 <= ecc < 1
@@ -673,18 +673,11 @@ class Orbit:
 		Returns:
 			satplot.Orbit
 		"""
-		if body.upper() == 'EARTH':
-			min_a = consts.R_EARTH + consts.EARTH_MIN_ALT
-		elif body.upper() == 'SUN':
-			min_a = consts.R_SUN + consts.SUN_MIN_ALT
-		elif body.upper() == 'MARS':
-			min_a = consts.R_MARS + consts.MARS_MIN_ALT
-		elif body.upper() == 'MOON':
-			min_a = consts.R_MOON + consts.MOON_MIN_ALT
-		else:
-			logger.error("Invalid central body %s. Valid options are Earth, Sun, Mars, Moon", body)
-			raise ValueError(f"Invalid central body {body}.")
+		if body.upper() != 'EARTH':
+			logger.error("Analytical orbits currently support only Earth, got %r.", body)
+			raise ValueError(f"Analytical orbits currently support only Earth, got {body!r}.")
 
+		min_a = consts.R_EARTH + consts.EARTH_MIN_ALT
 		if a < min_a:
 			logger.error("Semimajor axis, %s, is too close to the central body, {body.upper()}", a)
 			if not unsafe:
