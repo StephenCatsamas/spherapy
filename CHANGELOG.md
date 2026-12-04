@@ -3,9 +3,15 @@ The change log should include
 - changes in API
 - changes in model behaviour
 
-# Unreleased
+# v0.4
 
 - **Breaking:** Removed support for Sun, Mars, and Moon as central bodies in `Orbit.fromAnalyticalOrbitalParam()` due to incorrect astrobody coordinates relative to non-Earth bodies. Passing a non-Earth body raises `ValueError`.
+
+# v0.3.2
+- updating API calls to spacetrack (from TLE to GP history)
+
+# v0.3.1
+- pinning required version of 'coverage' by numba
 
 # v0.3.0
  - renamed fromAnalyticalOrbitalParams() argument mean_nu to true_nu to reflect the underlying api call to hapsira.
