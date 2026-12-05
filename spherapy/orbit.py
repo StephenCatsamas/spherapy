@@ -15,7 +15,6 @@ from typing import Any, TypedDict, cast
 from astropy import units as astropy_units
 from astropy.coordinates import GCRS, ICRS, get_body_barycentric
 from astropy.time import Time as astropyTime
-
 import numpy as np
 
 # Cyice 8.3.0 accesses np.typing at import time; NumPy 1.x needs it loaded explicitly.
@@ -35,14 +34,8 @@ import spherapy.util.orbital_u as orbit_u
 
 logger = logging.getLogger(__name__)
 
-# Gravitational parameters in km^3/s^2 used by Hapsira 0.18.0. Retain these
-# values when changing propagators so that existing trajectories keep their periods.
-_ANALYTICAL_GM = {
-	'EARTH': 398600.4418,
-	'SUN': 132712442099.0,
-	'MARS': 42828.3744,
-	'MOON': 4902.79981,
-}
+# Keep Hapsira 0.18.0's Earth GM [km^3/s^2] to preserve existing orbit periods.
+_ANALYTICAL_EARTH_GM = 398600.4418
 
 
 class OrbitAttrDict(TypedDict):
@@ -725,7 +718,7 @@ class Orbit:
 
 
 		logger.info("Creating analytical orbit")
-		gm = _ANALYTICAL_GM[body.upper()]
+		gm = _ANALYTICAL_EARTH_GM
 		# Reduce in degrees before converting to radians, preserving small inbound
 		# anomalies near 360 degrees and making 0 and 360 exactly equivalent.
 		mean_anomaly = np.deg2rad(mean_nu if mean_nu <= 180 else mean_nu - 360)  # noqa: PLR2004

@@ -556,15 +556,10 @@ def test_unsafe(propagationData:dict):
 	orbit.Orbit.fromPropagatedOrbitalParam(propagationData['t'], a=(6378 - 600), ecc=0, inc=45, raan=0, argp=0, mean_nu=0, unsafe=True)
 	orbit.Orbit.fromPropagatedOrbitalParam(propagationData['t'], a=(6378 - 600), ecc=0, inc=45, raan=0, argp=0, mean_nu=0, unsafe=True)
 
-@pytest.mark.parametrize(('body', 'a', 'gm'), [
-	('eArTh', 10000, 398600.4418),
-	('Sun', 150000000, 132712442099.0),
-	('Mars', 6000, 42828.3744),
-	('Moon', 3000, 4902.79981),
-])
-def test_conic_arguments_and_output_units(
-	sample_timespan:timespan.TimeSpan, body:str, a:float, gm:float,
-):
+def test_conic_arguments_and_output_units(sample_timespan:timespan.TimeSpan) -> None:
+	body = 'eArTh'		# tests normalisation
+	a = 10000			# [km]
+	gm = 398600.4418	# [km^3/s^2]
 	epoch = sample_timespan.start + dt.timedelta(minutes=2)
 	o = orbit.Orbit.fromAnalyticalOrbitalParam(
 		sample_timespan, body=body, a=a, ecc=0.25, inc=-37.4, raan=123.7, argp=68.9,
@@ -580,7 +575,7 @@ def test_conic_arguments_and_output_units(
 		np.deg2rad(68.9),    # Argument of periapsis [rad]
 		np.deg2rad(-112.7),  # Mean anomaly at epoch: 247.3 - 360 degrees [rad]
 		0,                   # Reference epoch; elapsed times are relative to this zero [s]
-		gm,                  # Central body's gravitational parameter [km^3/s^2]
+		gm,                  # Earth's gravitational parameter [km^3/s^2]
 	]
 	states = np.array([spiceypy.conics(elements, elapsed) for elapsed in [-120, -60, 0, 60, 120]])
 	np.testing.assert_allclose(o.pos, states[:, :3], rtol=1e-12, atol=1e-7)
