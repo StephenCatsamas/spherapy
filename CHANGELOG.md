@@ -3,7 +3,7 @@ The change log should include
 - changes in API
 - changes in model behaviour
 
-# UNRELEASED
+# v0.6
 - Dropping support for 3.10, 3.11
 - Add support for 3.13, 3.14
 
