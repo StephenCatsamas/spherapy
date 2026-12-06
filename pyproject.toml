@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools >= 77.0.3",
-						 "setuptools_scm >= 8.0"]
+requires = ["setuptools >= 80",
+						 "setuptools_scm >= 8"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -38,12 +38,12 @@ dynamic = ["version"]
 
 [project.optional-dependencies]
 dev = [
-	"line-profiler==4.2.0",
-	"pytest==8.4.1",
-	"pytest-check==2.5.3",
-	"mypy==1.17.0",
-	"ruff==0.12.4",
-	"pre-commit==4.2.0",
+	"line-profiler>=5.0.0",
+	"pytest>=8.4.1",
+	"pytest-check>=2.5.3",
+	"mypy>=1.18.0",
+	"ruff>=0.12.4",
+	"pre-commit>=4.2.0",
 	"types-requests>=2.32.4",
 	"types-python-dateutil>=2.9.0",
 	]
