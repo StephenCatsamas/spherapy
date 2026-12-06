@@ -3,6 +3,10 @@ The change log should include
 - changes in API
 - changes in model behaviour
 
+# UNRELEASED
+- Dropping support for 3.10, 3.11
+- Add support for 3.13, 3.14
+
 # v0.5
 - **Breaking:** `Orbit.fromAnalyticalOrbitalParam()` now accepts `mean_nu` (mean anomaly at epoch, in degrees) instead of `true_nu`. Existing `true_nu=` calls raise `TypeError`; positional anomaly arguments now mean mean anomaly. To preserve an eccentric orbit's initial phase, convert its true anomaly to mean anomaly before calling. `epoch` and the zero-anomaly default are unchanged.
 - Replaced Hapsira with SpiceyPy's vectorized SPICE conic propagator for analytical orbits, removing slow Numba compilation on first use.
