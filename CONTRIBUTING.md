@@ -50,12 +50,12 @@ For any branch you make, please follow the following branch naming conventions:
 
 
 ## Development Environment
-It is recommended that you setup a virtual environment running python 3.12 (spherapy is compatible with 3.10->3.12), and install the packages required within that virtual environment.
+It is recommended that you setup a virtual environment running python 3.14 (spherapy is compatible with 3.12->3.14), and install the packages required within that virtual environment.
 
 ### Virtual Environment
 ```
 pip install virtualenv
-virtualenv -p=`which python3.12` .venv312
+virtualenv -p=`which python3.14` .venv314
 source .venv312/bin/activate
 ```
 
@@ -95,7 +95,7 @@ tests can be run locally using
 pytest
 ```
 
-Tests will be automatically run whenever a commit is made to a pull request. (The tests will run under python3.10, python3.11 and python3.12)
+Tests will be automatically run whenever a commit is made to a pull request. (The tests will run under python3.12, python3.13 and python3.14)
 
 ### Typing
 spherapy employs static type analysis using mypy (hopefully this will be changed to ty in the future). The necessary packages will be installed as part of the \[dev\] depenedencies.
