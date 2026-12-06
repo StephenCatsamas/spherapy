@@ -8,7 +8,7 @@ import platformdirs
 from spherapy.util import credentials
 
 
-def _creatPackagedTLEListing() -> None|dict[int,pathlib.Path]:
+def _creatPackagedTLEListing() -> dict[int,pathlib.Path]|None:
 	packaged_tles = {}
 	package_file_listing = metadata.files('spherapy')
 	package_dir = resources.files('spherapy')

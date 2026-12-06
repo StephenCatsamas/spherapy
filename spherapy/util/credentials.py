@@ -70,7 +70,7 @@ def _reloadCredentials(config_parser:configparser.ConfigParser|None=None):
 	else:
 		spherapy.spacetrack_credentials = fetchConfigCredentials(config_parser)
 
-def storeCredentials(user:None|str=None, passwd:None|str=None) -> bool:
+def storeCredentials(user:str|None=None, passwd:str|None=None) -> bool:
 	"""Store spacetrack credentials in system keyring.
 
 	Can set either username or password, but can't set a password without a username

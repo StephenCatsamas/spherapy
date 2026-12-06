@@ -8,8 +8,7 @@ import datetime as dt
 import logging
 import pathlib
 
-from typing import TypedDict
-from typing_extensions import NotRequired
+from typing import NotRequired, TypedDict
 
 import spacetrack as sp
 
@@ -22,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 class _TLEGetter:
 	"""Container around python spacetrack library."""
-	def __init__(self, sat_id_list:list[int], user:None|str=None, passwd:None|str=None):
+	def __init__(self, sat_id_list:list[int], user:str|None=None, passwd:str|None=None):
 		# initialise the client
 		if user is None:
 			self.username = spherapy.spacetrack_credentials['user']
@@ -137,7 +136,7 @@ class _TLEGetter:
 		last_tle_epoch = last_epoch_line.split()[3]
 
 		last_epoch_datetime = epoch_u.epoch2datetime(last_tle_epoch)
-		delta = dt.datetime.now(tz=dt.timezone.utc) - last_epoch_datetime
+		delta = dt.datetime.now(tz=dt.UTC) - last_epoch_datetime
 
 		return last_tle_epoch, delta.days
 
@@ -205,7 +204,7 @@ class _RequestOptions(TypedDict):
 	format: str
 	iter_lines: bool
 
-def updateTLEs(sat_id_list:list[int], user:None|str=None, passwd:None|str=None) -> list[int]:
+def updateTLEs(sat_id_list:list[int], user:str|None=None, passwd:str|None=None) -> list[int]:
 	"""Fetch most recent TLE for satcat IDs from spacetrack.
 
 	Fetch most recent TLEs for provided list of satcat IDs, and append to file.
@@ -241,7 +240,7 @@ def getTLEFilePath(sat_id:int) -> pathlib.Path:
 	"""
 	return spherapy.tle_dir.joinpath(f'{sat_id}.tle')
 
-def getStoredEpochs(sat_id:int) -> None|tuple[dt.datetime, dt.datetime|None]:
+def getStoredEpochs(sat_id:int) -> tuple[dt.datetime, dt.datetime|None]|None:
 	"""Return the start and end epoch for {sat_id}.tle .
 
 	Args:

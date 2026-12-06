@@ -66,29 +66,29 @@ class OrbitAttrDict(TypedDict):
 		raan:
 		argp:
 	"""
-	name: None|str
-	satcat_id: None|int
-	gen_type: None|str
-	timespan: None|TimeSpan
-	TLE_epochs: None|np.ndarray[tuple[int], np.dtype[np.datetime64]]
-	pos: None|np.ndarray[tuple[int,int], np.dtype[np.float64]]
-	pos_ecef: None|np.ndarray[tuple[int,int], np.dtype[np.float64]]
-	vel_ecef: None|np.ndarray[tuple[int,int], np.dtype[np.float64]]
-	vel: None|np.ndarray[tuple[int,int], np.dtype[np.float64]]
-	lat: None|np.ndarray[tuple[int], np.dtype[np.float64]]
-	lon: None|np.ndarray[tuple[int], np.dtype[np.float64]]
-	sun_pos: None|np.ndarray[tuple[int,int], np.dtype[np.float64]]
-	moon_pos: None|np.ndarray[tuple[int,int], np.dtype[np.float64]]
-	alt: None|np.ndarray[tuple[int], np.dtype[np.float64]]
-	eclipse: None|np.ndarray[tuple[int], np.dtype[np.bool_]]
-	central_body: None|str
-	period: None|float
-	period_steps: None|int
-	semi_major: None|np.ndarray[tuple[int], np.dtype[np.float64]]
-	ecc: None|np.ndarray[tuple[int], np.dtype[np.float64]]
-	inc: None|np.ndarray[tuple[int], np.dtype[np.float64]]
-	raan: None|np.ndarray[tuple[int], np.dtype[np.float64]]
-	argp: None|np.ndarray[tuple[int], np.dtype[np.float64]]
+	name: str|None
+	satcat_id: int|None
+	gen_type: str|None
+	timespan: TimeSpan|None
+	TLE_epochs: np.ndarray[tuple[int], np.dtype[np.datetime64]]|None
+	pos: np.ndarray[tuple[int, int], np.dtype[np.float64]]|None
+	pos_ecef: np.ndarray[tuple[int,int], np.dtype[np.float64]]|None
+	vel_ecef: np.ndarray[tuple[int,int], np.dtype[np.float64]]|None
+	vel: np.ndarray[tuple[int,int], np.dtype[np.float64]]|None
+	lat: np.ndarray[tuple[int], np.dtype[np.float64]]|None
+	lon: np.ndarray[tuple[int], np.dtype[np.float64]]|None
+	sun_pos: np.ndarray[tuple[int,int], np.dtype[np.float64]]|None
+	moon_pos: np.ndarray[tuple[int,int], np.dtype[np.float64]]|None
+	alt: np.ndarray[tuple[int], np.dtype[np.float64]]|None
+	eclipse: np.ndarray[tuple[int], np.dtype[np.bool_]]|None
+	central_body: str|None
+	period: float|None
+	period_steps: int|None
+	semi_major: np.ndarray[tuple[int], np.dtype[np.float64]]|None
+	ecc: np.ndarray[tuple[int], np.dtype[np.float64]]|None
+	inc: np.ndarray[tuple[int], np.dtype[np.float64]]|None
+	raan: np.ndarray[tuple[int], np.dtype[np.float64]]|None
+	argp: np.ndarray[tuple[int], np.dtype[np.float64]]|None
 
 def _createEmptyOrbitAttrDict() -> OrbitAttrDict:
 	return OrbitAttrDict({
@@ -487,7 +487,7 @@ class Orbit:
 
 	#fake TLE
 	@classmethod
-	def fromPropagatedOrbitalParam(cls, timespan:TimeSpan, 			#noqa: PLR0913
+	def fromPropagatedOrbitalParam(cls, timespan:TimeSpan, 			#noqa: PLR0913, PLR0917
 										a:float=6978,
 										ecc:float=0,
 										inc:float=0,
@@ -619,7 +619,7 @@ class Orbit:
 
 	#analytical
 	@classmethod
-	def fromAnalyticalOrbitalParam(cls, timespan:TimeSpan, 					#noqa: C901, PLR0912, PLR0913
+	def fromAnalyticalOrbitalParam(cls, timespan:TimeSpan, 					#noqa: C901, PLR0912, PLR0913, PLR0917
 											body:str='Earth',
 											a:float=6978,
 											ecc:float=0,
