@@ -124,7 +124,7 @@ def findClosestDatetimeIndices(test_arr:np.ndarray[tuple[int], np.dtype[np.datet
 
 	return idx_arr
 
-def getStoredEpochs(tle_path:pathlib.Path) -> None|tuple[dt.datetime, dt.datetime|None]:
+def getStoredEpochs(tle_path:pathlib.Path) -> tuple[dt.datetime, dt.datetime|None]|None:
 	"""Return the start and end epoch for tle_path.
 
 	Args:
@@ -148,7 +148,7 @@ def getStoredEpochs(tle_path:pathlib.Path) -> None|tuple[dt.datetime, dt.datetim
 
 	return (first_epoch_dt, last_epoch_dt)
 
-def getAllStoredEpochs(tle_path:pathlib.Path) -> None|list[dt.datetime]:
+def getAllStoredEpochs(tle_path:pathlib.Path) -> list[dt.datetime]|None:
 	"""Return the all TLE epochs for tle_path.
 
 	Args:

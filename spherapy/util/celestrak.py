@@ -73,7 +73,7 @@ def getTLEFilePath(sat_id:int) -> pathlib.Path:
 	"""
 	return spherapy.tle_dir.joinpath(f'{sat_id}.temptle')
 
-def getStoredEpochs(sat_id:int) -> None|tuple[dt.datetime, dt.datetime|None]:
+def getStoredEpochs(sat_id:int) -> tuple[dt.datetime, dt.datetime|None]|None:
 	"""Return the start and end epoch for {sat_id}.temptle .
 
 	Args:

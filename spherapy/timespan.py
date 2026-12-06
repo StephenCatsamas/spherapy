@@ -68,7 +68,7 @@ class TimeSpan:
 			t0 = t0.replace(tzinfo=dt.timezone.utc)
 
 		self.start:dt.datetime = t0
-		self.time_step:None|dt.timedelta = self._parseTimestep(timestep)
+		self.time_step:dt.timedelta|None = self._parseTimestep(timestep)
 		self.end:dt.datetime = self._parseTimeperiod(t0, timeperiod)
 		self.time_period = self.end - self.start
 
@@ -122,8 +122,8 @@ class TimeSpan:
 	def __getitem__(self, idx: slice | list[int] | tuple[int, ...] | np.ndarray) \
 						-> np.ndarray[tuple[int], np.dtype[np.datetime64]]: ...
 
-	def __getitem__(self, idx:None|int|np.integer|tuple|list|np.ndarray|slice=None) \
-						-> None|dt.datetime|np.ndarray[tuple[int], np.dtype[np.datetime64]]: 	# noqa: PLR0911
+	def __getitem__(self, idx:int|np.integer|tuple|list|np.ndarray|slice|None=None) \
+						-> dt.datetime | np.ndarray[tuple[int], np.dtype[np.datetime64]]|None: 	# noqa: PLR0911
 		"""Returns an index or slice of the TimeSpan as an array of datetime objects."""
 		if idx is None:
 			return self._timearr
@@ -165,7 +165,7 @@ class TimeSpan:
 
 		return self_copy
 
-	def asAstropy(self, idx:None|int=None, scale:str='utc') -> astropyTime:
+	def asAstropy(self, idx:int|None=None, scale:str='utc') -> astropyTime:
 		"""Return ndarray of TimeSpan as astropy.time objects.
 
 		Args:
@@ -182,7 +182,7 @@ class TimeSpan:
 			return astropyTime(self._timearr, scale=scale)
 		return astropyTime(self._timearr[idx], scale=scale)
 
-	def asDatetime(self, idx:None|int=None) \
+	def asDatetime(self, idx:int|None=None) \
 		-> dt.datetime|np.ndarray[tuple[int], np.dtype[np.datetime64]]:
 		"""Return ndarray of TimeSpan as datetime objects.
 

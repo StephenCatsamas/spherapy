@@ -63,7 +63,7 @@ def getTLEFilePaths(sat_id_list:list[int], use_packaged:bool=False) -> list[path
 	return [ celestrak.getTLEFilePath(sat_id) for sat_id in sat_id_list ]
 
 def getStoredEpochLimits(sat_id_list:list[int], use_packaged:bool=False) \
-							-> dict[int, None|tuple[dt.datetime, dt.datetime|None]]:
+							-> dict[int, tuple[dt.datetime, dt.datetime|None]|None]:
 	"""Returns limiting epochs for the stored TLEs for each sat in sat_id_list.
 
 	[description]
