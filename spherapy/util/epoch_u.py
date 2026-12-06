@@ -34,7 +34,7 @@ def epoch2datetime(epoch_str: str) -> dt.datetime:
 
 	fractional_day_of_year = float(epoch_str[2:])
 
-	base = dt.datetime(year, 1, 1, tzinfo=dt.timezone.utc)
+	base = dt.datetime(year, 1, 1, tzinfo=dt.UTC)
 	return base + dt.timedelta(days=fractional_day_of_year) - dt.timedelta(days=1)
 
 def epochEarlierThan(epoch_a:str, epoch_b:str) -> bool:

@@ -137,7 +137,7 @@ class _TLEGetter:
 		last_tle_epoch = last_epoch_line.split()[3]
 
 		last_epoch_datetime = epoch_u.epoch2datetime(last_tle_epoch)
-		delta = dt.datetime.now(tz=dt.timezone.utc) - last_epoch_datetime
+		delta = dt.datetime.now(tz=dt.UTC) - last_epoch_datetime
 
 		return last_tle_epoch, delta.days
 

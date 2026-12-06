@@ -63,9 +63,9 @@ class TimeSpan:
 		"""
 		# convert and/or add timezone info
 		if t0.tzinfo is not None:
-			t0 = t0.astimezone(dt.timezone.utc)
+			t0 = t0.astimezone(dt.UTC)
 		else:
-			t0 = t0.replace(tzinfo=dt.timezone.utc)
+			t0 = t0.replace(tzinfo=dt.UTC)
 
 		self.start:dt.datetime = t0
 		self.time_step:dt.timedelta|None = self._parseTimestep(timestep)
@@ -99,7 +99,7 @@ class TimeSpan:
 		self._timearr = np.arange(self.start.replace(tzinfo=None),
 									self.end.replace(tzinfo=None)+self.time_step,
 									self.time_step).astype(dt.datetime)
-		self._timearr = np.vectorize(lambda x: x.replace(tzinfo=dt.timezone.utc))(self._timearr)
+		self._timearr = np.vectorize(lambda x: x.replace(tzinfo=dt.UTC))(self._timearr)
 		self._skyfield_timespan = load.timescale()
 
 
@@ -209,7 +209,7 @@ class TimeSpan:
 		Skyfield Time
 		"""
 		datetime = self._timearr[idx]
-		datetime = datetime.replace(tzinfo=dt.timezone.utc)
+		datetime = datetime.replace(tzinfo=dt.UTC)
 		return self._skyfield_timespan.from_datetime(datetime)
 
 	def asText(self, idx:int) -> str:
@@ -253,9 +253,9 @@ class TimeSpan:
 		"""
 		# convert and/or add timezone info
 		if t_search.tzinfo is not None:
-			t_search = t_search.astimezone(dt.timezone.utc)
+			t_search = t_search.astimezone(dt.UTC)
 		else:
-			t_search = t_search.replace(tzinfo=dt.timezone.utc)
+			t_search = t_search.replace(tzinfo=dt.UTC)
 		diff = self._timearr - t_search
 		out = np.abs(np.vectorize(lambda x: x.total_seconds())(diff))
 		res_index = int(np.argmin(out))
@@ -280,15 +280,15 @@ class TimeSpan:
 		"""
 		if isinstance(t_search, dt.datetime):
 			if t_search.tzinfo is not None:
-				t_search = t_search.astimezone(dt.timezone.utc)
+				t_search = t_search.astimezone(dt.UTC)
 			else:
-				t_search = t_search.replace(tzinfo=dt.timezone.utc)
+				t_search = t_search.replace(tzinfo=dt.UTC)
 
 		elif isinstance(t_search, np.ndarray):
 			if t_search[0].tzinfo is not None:
-				t_search = np.vectorize(lambda x:x.astimezone(dt.timezone.utc))(t_search)
+				t_search = np.vectorize(lambda x:x.astimezone(dt.UTC))(t_search)
 			else:
-				t_search = np.vectorize(lambda x:x.replace(tzinfo=dt.timezone.utc))(t_search)
+				t_search = np.vectorize(lambda x:x.replace(tzinfo=dt.UTC))(t_search)
 
 		else:
 			raise TypeError('t_search is of an unrecognised type,'
@@ -322,15 +322,15 @@ class TimeSpan:
 		"""
 		if isinstance(t_search, dt.datetime):
 			if t_search.tzinfo is not None:
-				t_search = t_search.astimezone(dt.timezone.utc)
+				t_search = t_search.astimezone(dt.UTC)
 			else:
-				t_search = t_search.replace(tzinfo=dt.timezone.utc)
+				t_search = t_search.replace(tzinfo=dt.UTC)
 			t_search = np.asarray(t_search)
 		elif isinstance(t_search, np.ndarray):
 			if t_search[0].tzinfo is not None:
-				t_search = np.vectorize(lambda x:x.astimezone(dt.timezone.utc))(t_search)
+				t_search = np.vectorize(lambda x:x.astimezone(dt.UTC))(t_search)
 			else:
-				t_search = np.vectorize(lambda x:x.replace(tzinfo=dt.timezone.utc))(t_search)
+				t_search = np.vectorize(lambda x:x.replace(tzinfo=dt.UTC))(t_search)
 		else:
 			raise TypeError('t_search is of an unrecognised type, '
 							'should be a datetime object or ndarray')
@@ -422,13 +422,13 @@ class TimeSpan:
 
 	@classmethod
 	def fromDatetime(cls, dt_arr:np.ndarray[tuple[int], np.dtype[np.datetime64]],
-							timezone:dt.timezone=dt.timezone.utc) -> 'TimeSpan':
+							timezone:dt.timezone=dt.UTC) -> 'TimeSpan':
 		"""Create a TimeSpan from an array of datetime objects.
 
 		Args:
 			dt_arr: 1D array of datetime objects
 			timezone: timezone to apply to each element of datetime array.
-				Default: dt.timezone.utc
+				Default: dt.UTC
 		"""
 		for ii in range(len(dt_arr)):
 			dt_arr[ii] = dt_arr[ii].replace(tzinfo=timezone)

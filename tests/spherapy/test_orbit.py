@@ -64,7 +64,7 @@ def propagationData(pytestFillPackagedData:None) -> dict: 			#noqa: ARG001
 
 @pytest.fixture
 def sample_timespan() -> timespan.TimeSpan:
-	return timespan.TimeSpan(dt.datetime(2024, 1, 1, tzinfo=dt.timezone.utc), '1M', '4M')
+	return timespan.TimeSpan(dt.datetime(2024, 1, 1, tzinfo=dt.UTC), '1M', '4M')
 
 
 def test_TLEGenAttributes(propagationData:dict):

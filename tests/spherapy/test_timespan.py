@@ -26,7 +26,7 @@ def test_init():
 	an initial time, a timeperiod, and a time step.
 	Makes sure the output is sensible
 	'''
-	birthday = dt.datetime(1996, 9, 10, tzinfo=dt.timezone.utc)
+	birthday = dt.datetime(1996, 9, 10, tzinfo=dt.UTC)
 	t0 = dt.datetime(2000,1,1,12,4,5)
 
 	first_week = TimeSpan(birthday, '1d', '7d')
@@ -48,21 +48,21 @@ def test_init():
 	# check start values are correct
 	check.equal(first_week[0], birthday)
 	check.equal(first_min[0], birthday)
-	check.equal(fractional_min[0], t0.replace(tzinfo=dt.timezone.utc))
+	check.equal(fractional_min[0], t0.replace(tzinfo=dt.UTC))
 	check.equal(first_year[0], birthday)
 	check.equal(first_decade[0], birthday)
-	check.equal(minimum_ts[0], t0.replace(tzinfo=dt.timezone.utc))
+	check.equal(minimum_ts[0], t0.replace(tzinfo=dt.UTC))
 
 	# check end values are correct
 	check.equal(first_week[-1], birthday + dt.timedelta(days=7))
 	check.equal(first_min[-1], birthday + dt.timedelta(minutes=1))
-	check.equal(fractional_min[-1], t0.replace(tzinfo=dt.timezone.utc) + dt.timedelta(minutes=1.5))
-	check.equal(first_year[-1], dt.datetime(1997,9,10, tzinfo=dt.timezone.utc))
-	check.equal(first_decade[-1], dt.datetime(2006,9,8, tzinfo=dt.timezone.utc))
-	check.equal(minimum_ts[-1], t0.replace(tzinfo=dt.timezone.utc) + dt.timedelta(seconds=1))
+	check.equal(fractional_min[-1], t0.replace(tzinfo=dt.UTC) + dt.timedelta(minutes=1.5))
+	check.equal(first_year[-1], dt.datetime(1997,9,10, tzinfo=dt.UTC))
+	check.equal(first_decade[-1], dt.datetime(2006,9,8, tzinfo=dt.UTC))
+	check.equal(minimum_ts[-1], t0.replace(tzinfo=dt.UTC) + dt.timedelta(seconds=1))
 
 def test_getitem():
-	t0 = dt.datetime(2013,5,17,11,45,23, tzinfo=dt.timezone.utc)
+	t0 = dt.datetime(2013,5,17,11,45,23, tzinfo=dt.UTC)
 	ts = TimeSpan(t0, '1S', '1M')
 
 	# NONE
@@ -154,9 +154,9 @@ def test_attributes():
 
 	# Test attributes exist
 	checkHasattr(first_week,'start')
-	check.equal(first_week.start, birthday.replace(tzinfo=dt.timezone.utc))
+	check.equal(first_week.start, birthday.replace(tzinfo=dt.UTC))
 	checkHasattr(first_week,'end')
-	check.equal(first_week.end, dt.datetime(1996,9,17,tzinfo=dt.timezone.utc))
+	check.equal(first_week.end, dt.datetime(1996,9,17,tzinfo=dt.UTC))
 	checkHasattr(first_week,'time_step')
 	check.equal(first_week.time_step, dt.timedelta(days=1))
 	checkHasattr(first_week,'time_period')
@@ -176,14 +176,14 @@ def test_nonIntegerSpans():
 	# Test integer number of steps
 	check.equal(len(TimeSpan(t1, '1.75M', '1H')), 35)
 	check.equal(TimeSpan(t1, '1.75M', '1H').time_period.total_seconds(), 3570)
-	check.equal(TimeSpan(t1, '1.75M', '1H').end, t1.replace(tzinfo=dt.timezone.utc) + dt.timedelta(seconds=3570))
+	check.equal(TimeSpan(t1, '1.75M', '1H').end, t1.replace(tzinfo=dt.UTC) + dt.timedelta(seconds=3570))
 
 def test_parsing():
 	'''
 	Tests to see that this module correctly parses tricky input with
 	a variety of units
 	'''
-	t0 = dt.datetime(2016, 12, 30, 0, 0, 1, tzinfo=dt.timezone.utc)
+	t0 = dt.datetime(2016, 12, 30, 0, 0, 1, tzinfo=dt.UTC)
 
 	# Test all desired step and period units
 	TimeSpan(t0, '1uS', '10uS')
@@ -212,7 +212,7 @@ def test_parsing():
 
 def test_leaps():
 
-	t0 = dt.datetime(2016, 12, 30, 0, 0, 1, tzinfo=dt.timezone.utc)
+	t0 = dt.datetime(2016, 12, 30, 0, 0, 1, tzinfo=dt.UTC)
 
 	# Check leap second handling
 	# Previous leap second Dec 31 2016 23:59:60
@@ -223,11 +223,11 @@ def test_leaps():
 	# Check leap year handling
 	ts = TimeSpan(dt.datetime(2016, 1, 1), '1d', '366d')
 	check.equal(len(ts), 367)
-	check.equal(ts[-1], dt.datetime(2017,1,1, tzinfo=dt.timezone.utc))
+	check.equal(ts[-1], dt.datetime(2017,1,1, tzinfo=dt.UTC))
 
 def test_conversions():
 
-	birthday = dt.datetime(1996, 9, 10, tzinfo=dt.timezone.utc)
+	birthday = dt.datetime(1996, 9, 10, tzinfo=dt.UTC)
 
 	first_week = TimeSpan(birthday, '1d', '7d')
 
@@ -245,10 +245,10 @@ def test_conversions():
 	check.equal(dt_week[6] - dt_week[5], dt_week[1] - dt_week[0])
 	check.is_true(astrotime.TimeDelta(1 * u.day, scale='tai').isclose(astropy_week[6] - astropy_week[5]))
 	# Assert the first day for each is Sept 10, 1996
-	check.equal(dt_week[0], dt.datetime(1996, 9, 10, tzinfo=dt.timezone.utc))
+	check.equal(dt_week[0], dt.datetime(1996, 9, 10, tzinfo=dt.UTC))
 	check.is_true(astrotime.Time('1996-09-10').isclose(astropy_week[0]))
 	# Assert the last day for each is Sept 17, 1996
-	check.equal(dt_week[-1], dt.datetime(1996, 9, 17, tzinfo=dt.timezone.utc))
+	check.equal(dt_week[-1], dt.datetime(1996, 9, 17, tzinfo=dt.UTC))
 	check.is_true(astrotime.Time('1996-09-17').isclose(astropy_week[-1]))
 
 def test_closestTo():
@@ -285,7 +285,7 @@ def test_timeZones():
 	# all same time
 	# t == t0 == t1 == t2 (all are the same instant in time)
 	t = dt.datetime(2008, 6, 5, 2, 4, 25)
-	t0 = dt.datetime(2008, 6, 5, 2, 4, 25, tzinfo=dt.timezone.utc)
+	t0 = dt.datetime(2008, 6, 5, 2, 4, 25, tzinfo=dt.UTC)
 
 	tz_offset_0545 = dt.timedelta(hours=5, minutes=45) # Kathmandu
 	# time @ 1998-06-05 02:04:25 UTC but expressed in timezone +05:45
@@ -306,8 +306,8 @@ def test_timeZones():
 		check.equal(timespan_utc[ii], timespan[ii])
 
 	# check time offset is applied correctly
-	check.equal(timespan_0545[0], t.replace(tzinfo=dt.timezone.utc))
-	check.equal(timespan_2130[0], t.replace(tzinfo=dt.timezone.utc))
+	check.equal(timespan_0545[0], t.replace(tzinfo=dt.UTC))
+	check.equal(timespan_2130[0], t.replace(tzinfo=dt.UTC))
 
 	# check difference between UTC derived timespan and other timezone derived timespan is always 0
 	np.testing.assert_allclose(np.vectorize(lambda x: x.total_seconds())(timespan.asDatetime() - timespan_0545.asDatetime()),
@@ -317,7 +317,7 @@ def test_timeZones():
 
 
 	# all same wall time
-	t0 = dt.datetime(2008, 6, 5, 2, 4, 25, tzinfo=dt.timezone.utc)
+	t0 = dt.datetime(2008, 6, 5, 2, 4, 25, tzinfo=dt.UTC)
 	tz_offset_0545 = dt.timedelta(hours=5, minutes=45) # Kathmandu +05:45
 	t1 = dt.datetime(2008, 6, 5, 2, 4, 25, tzinfo=dt.timezone(tz_offset_0545))
 	tz_offset_2130 = dt.timedelta(hours=-2, minutes=-30) # Labrador (NDT) -02:30
@@ -328,8 +328,8 @@ def test_timeZones():
 	timespan_2130 = TimeSpan(t2, '1S', '1H')
 
 	# check time offset is applied correctly
-	check.equal(timespan_0545[0], dt.datetime(2008, 6, 4, 20, 19, 25, tzinfo=dt.timezone.utc))
-	check.equal(timespan_2130[0], dt.datetime(2008, 6, 5, 4, 34, 25, tzinfo=dt.timezone.utc))
+	check.equal(timespan_0545[0], dt.datetime(2008, 6, 4, 20, 19, 25, tzinfo=dt.UTC))
+	check.equal(timespan_2130[0], dt.datetime(2008, 6, 5, 4, 34, 25, tzinfo=dt.UTC))
 
 	# check difference between timespan and timezone aware timespan is always equal to the timezone
 	np.testing.assert_allclose(np.vectorize(lambda x: x.total_seconds())(timespan.asDatetime() - timespan_0545.asDatetime()),
@@ -338,7 +338,7 @@ def test_timeZones():
 												tz_offset_2130.total_seconds()*np.ones(len(timespan)))
 
 def test_UTC():
-	t0 = dt.datetime(2008, 6, 5, 2, 4, 25, tzinfo=dt.timezone.utc)
+	t0 = dt.datetime(2008, 6, 5, 2, 4, 25, tzinfo=dt.UTC)
 
 	tz_offset_0545 = dt.timedelta(hours=5, minutes=45) # Kathmandu
 	# time @ 1998-06-05 02:04:25 UTC but expressed in timezone +05:45
@@ -347,9 +347,9 @@ def test_UTC():
 	timespan_utc = TimeSpan(t0, '1S', '1H')
 	timespan_0545 = TimeSpan(t1, '1S', '1H')
 
-	check.equal(timespan_utc[0].tzinfo, dt.timezone.utc)
-	check.equal(timespan_utc.start.tzinfo, dt.timezone.utc)
-	check.equal(timespan_utc.end.tzinfo, dt.timezone.utc)
+	check.equal(timespan_utc[0].tzinfo, dt.UTC)
+	check.equal(timespan_utc.start.tzinfo, dt.UTC)
+	check.equal(timespan_utc.end.tzinfo, dt.UTC)
 	for ii in range(len(timespan_utc)):
 		check.equal(timespan_utc[ii].tzinfo,timespan_0545[ii].tzinfo)
 
