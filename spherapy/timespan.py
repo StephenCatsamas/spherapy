@@ -95,9 +95,9 @@ class TimeSpan:
 							self.start, self.end, self.time_step.total_seconds())
 
 
-		self._timearr = np.arange(self.start.replace(tzinfo=None),
-									self.end.replace(tzinfo=None)+self.time_step,
-									self.time_step).astype(dt.datetime)
+		self._timearr = np.arange(np.datetime64(self.start.replace(tzinfo=None), 'us'),
+									np.datetime64(self.end.replace(tzinfo=None)+self.time_step,'us'),
+									np.timedelta64(self.time_step,'us')).astype(dt.datetime)
 		self._timearr = np.vectorize(lambda x: x.replace(tzinfo=dt.UTC))(self._timearr)
 		self._skyfield_timespan = load.timescale()
 
