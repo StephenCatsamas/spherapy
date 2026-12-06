@@ -487,7 +487,7 @@ class Orbit:
 
 	#fake TLE
 	@classmethod
-	def fromPropagatedOrbitalParam(cls, timespan:TimeSpan, 			#noqa: PLR0913
+	def fromPropagatedOrbitalParam(cls, timespan:TimeSpan, 			#noqa: PLR0913, PLR0917
 										a:float=6978,
 										ecc:float=0,
 										inc:float=0,
@@ -619,7 +619,7 @@ class Orbit:
 
 	#analytical
 	@classmethod
-	def fromAnalyticalOrbitalParam(cls, timespan:TimeSpan, 					#noqa: C901, PLR0912, PLR0913
+	def fromAnalyticalOrbitalParam(cls, timespan:TimeSpan, 					#noqa: C901, PLR0912, PLR0913, PLR0917
 											body:str='Earth',
 											a:float=6978,
 											ecc:float=0,
