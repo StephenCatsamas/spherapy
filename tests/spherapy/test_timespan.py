@@ -266,15 +266,15 @@ def test_closestTo():
 	half_second = dt.timedelta(microseconds=500000)
 
 	# Test where the target date/time is in the TimeSpan
-	res_time, res_index = timespan.getClosest(inner_target)
+	_res_time, res_index = timespan.getClosest(inner_target)
 	check.equal(res_index, (inner_target - t0).total_seconds())
 	# Test where the target date/time is not in the TimeSpan
-	res_time, res_index = timespan.getClosest(pre_target)
+	_res_time, res_index = timespan.getClosest(pre_target)
 	check.equal(res_index, 0)
-	res_time, res_index = timespan.getClosest(post_target)
+	_res_time, res_index = timespan.getClosest(post_target)
 	check.equal(res_index, len(timespan) - 1)
 	# Test where there's a tie: ensure it picks the earlier date
-	res_time, res_index = timespan.getClosest(t0 + half_second)
+	_res_time, res_index = timespan.getClosest(t0 + half_second)
 	check.equal(res_index, 0)
 
 def test_timeZones():
