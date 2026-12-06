@@ -6,23 +6,21 @@ build-backend = "setuptools.build_meta"
 [project]
 name = 'spherapy'
 dependencies = [
-		"astropy==5.3.4",
+		"astropy>=8.0.3",
 		"scipy>=1.8.0",
-		"skyfield==1.46",
-		"numpy>=1.25.2",
-		"progressbar2==4.4.1",
-		"spiceypy==8.3.0",
+		"spiceypy>=8.3.0",
+		"skyfield",
+		"numpy>2.3",
+		"progressbar2",
+		"spacetrack>=2.1.0",
+		"keyring>=25.0.0",
+		"platformdirs>=4.14.9",
+		"importlib_resources>=7.1.0",
 		"python-dateutil>=2.8.2",
 		"requests>=2.25.1",
-		"typing_extensions>=4.0.0",
-		"spacetrack==1.2.0",
-		"keyring>=25.0.0",
-		"platformdirs==4.3.8",
-		"importlib_resources>=6.5.2",
-		"coverage>=7.6.1"
 	]
 
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 
 authors = [
   {name = "Robert Mearns", email = "rz.mearns@gmail.com"}

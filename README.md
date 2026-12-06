@@ -7,7 +7,7 @@ It provides a consistent and straightforward method to create/propagate orbits w
 - analytical orbital parameters (SpiceyPy)
 - list of positions
 
-Addtionaly, it provides a straightforward interface for updating used TLEs via [spacetrack](https://www.space-track.org)
+Additionally, it provides a straightforward interface for updating used TLEs via [spacetrack](https://www.space-track.org)
 
 Created orbits contain commonly used state variables:
 
