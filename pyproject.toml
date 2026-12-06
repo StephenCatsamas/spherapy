@@ -154,6 +154,7 @@ ignore = [
 		 "TD002", # missing author in TODO
 		 "TD003", # missing issue link in TODO
 		 "PLR0915", # too many statements (max 50)
+		 "SIM108", # ternaries add another syntax to parse, with no real beneft
 			]
 
 task-tags = ["TODO"]
